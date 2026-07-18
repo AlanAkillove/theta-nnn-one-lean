@@ -51,6 +51,34 @@ The root module is:
 import ThetaNNNOne
 ```
 
+## Paper-to-Lean Guide
+
+The following table is intended as a reader's map from the paper to the Lean
+development.  Names are fully qualified when they are public entry points.
+
+| Paper component | Lean theorem or file |
+| --- | --- |
+| Main Whitney-number classification, Theorem 1 | `ThetaNNNOne.DualModel.graphicTheta_logConcavity_classification` |
+| Unique failure for `n >= 26` at rank `3*n - 4` | `ThetaNNNOne.DualModel.graphicTheta_unique_failure` |
+| Coefficient-level classification for `h_d` | `ThetaNNNOne.coefficient_logConcavity_classification` |
+| Unique coefficient-level defect-two failure | `ThetaNNNOne.hCoeff_unique_failure` |
+| Defect-one inequality | `ThetaNNNOne.logConcave_hCoeff_one` |
+| Defect-two threshold | `ThetaNNNOne.defect_two_nonneg_iff` |
+| Higher-defect coefficient log-concavity, `d >= 3` | `ThetaNNNOne.logConcave_hCoeff_of_three_le` |
+| Pure-gap nonnegativity for the two summands | `ThetaNNNOne.pure_gap_A`, `ThetaNNNOne.pure_gap_B` |
+| Synchronized core `U ~ V` | `ThetaNNNOne.synchronized_core_all` |
+| Endpoint-atom stability `R ~p T` | `ThetaNNNOne.partiallySynchronized_R_T` |
+| Mixed-term inequality `cross_d >= 0` | `ThetaNNNOne.cross_nonneg` |
+| Flat-cyclic duality | `ThetaNNNOne.FlatCyclic.whitneySecond_eq_defectCount` |
+| Dual cyclic-set model and defect count | `ThetaNNNOne.defectMatchesCoeff_holds` |
+| Whitney-number transfer from defect coefficients | `ThetaNNNOne.whitney_logConcavity_classification` |
+| Identification for the concrete `Theta(n,n,n,1)` model | `ThetaNNNOne.whitney_graphicTheta_eq_whitneyNDual`, `ThetaNNNOne.whitneyIdentifies_graphicTheta` |
+| Cographic bridge for the explicit theta incidence model | `ThetaNNNOne.connectedAfterDelete_iff_N_indep` |
+
+For a quick audit, start from
+`ThetaNNNOne.DualModel.graphicTheta_logConcavity_classification` and follow the
+imports backwards through `ThetaNNNOne.lean`.
+
 ## Modeling Note
 
 Mathlib does not currently provide a convenient graphic-matroid constructor for
@@ -86,4 +114,3 @@ finite concrete computations over natural numbers.
 
 The generated `.lake/` directory is a local build artifact and should not be
 committed.
-
