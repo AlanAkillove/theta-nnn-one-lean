@@ -1,0 +1,6 @@
+*.lean text eol=lf
+*.md text eol=lf
+lakefile.lean text eol=lf
+lean-toolchain text eol=lf
+lake-manifest.json text eol=lf
+.gitignore text eol=lf

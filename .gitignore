@@ -1,0 +1,12 @@
+.lake/
+.elan/
+build/
+*.olean
+*.ilean
+*.c
+*.o
+*.so
+*.dll
+*.dylib
+.DS_Store
+Thumbs.db
