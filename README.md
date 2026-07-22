@@ -1,13 +1,15 @@
-# Lean 4 Formalization: Theta(n,n,n,1)
+# Lean 4 Formalization: `Theta(n,n,n,1)`
 
-This directory contains a Lean 4 / Mathlib formalization accompanying the
+This repository contains the Lean 4 / Mathlib formalization accompanying the
 paper:
 
-> An Exact Log-Concavity Classification for Whitney Numbers of the
-> Generalized Theta Family Theta(n,n,n,1).
+> Jianqiu Zheng, *An Exact Log-Concavity Classification for the Whitney Numbers
+> of the Second Kind of the Generalized Theta Graph Family*
+> `Theta(n,n,n,1)`.
 
-The development proves the coefficient classification, the dual cyclic-set
-model, and the transfer to the Whitney-number statement for the theta family.
+The development proves the coefficient classification, the model in terms of
+cyclic sets in the dual matroid, and the correspondence with the Whitney
+numbers of the second kind for the theta family.
 
 ## Main Result
 
@@ -28,19 +30,21 @@ ThetaNNNOne.DualModel.graphicTheta_unique_failure
 ```
 
 For `n >= 26`, it identifies the unique failure at Whitney rank `3*n - 4`,
-equivalently defect `2`.
+equivalently at nullity `2` on the dual side.
 
 ## What Is Formalized
 
 The formalization includes:
 
-- the coefficient model `hCoeff n d` from the paper's generating function;
-- the exact defect-one and defect-two classifications;
-- the synchronized-core proof for the higher-defect inequalities;
-- the endpoint-atom and mixed-term arguments;
-- the cyclic-set model for the dual matroid `N n`;
-- flat-cyclic duality for finite matroids;
-- the identification between defect counts of `N n` and `hCoeff`;
+- the coefficient model `hCoeff n d` from the paper's nullity generating
+  function;
+- the exact classifications for the cases `d = 1` and `d = 2`;
+- the synchronized core-pair proof for the inequalities with `d >= 3`;
+- the stability argument after restoring the boundary terms;
+- the mixed-term inequality `Delta_d^mix >= 0`;
+- the model in terms of cyclic sets in the dual matroid `N n`;
+- flat--cyclic duality for finite matroids;
+- the identification between nullity counts of `N n` and `hCoeff`;
 - an explicit incidence model of `Theta(n,n,n,1)`;
 - the cographic characterization
   `ConnectedAfterDelete hn I <-> (N n).Indep I`.
@@ -53,25 +57,27 @@ import ThetaNNNOne
 
 ## Paper-to-Lean Guide
 
-The following table is intended as a reader's map from the paper to the Lean
-development.  Names are fully qualified when they are public entry points.
+The table below maps the current paper terminology to public Lean entry points
+or source files.  Some theorem identifiers still contain earlier internal names
+such as `defect` or `cross`; these are kept as stable code identifiers, while
+the reader-facing terminology follows the paper.
 
 | Paper component | Lean theorem or file |
 | --- | --- |
-| Main Whitney-number classification, Theorem 1 | `ThetaNNNOne.DualModel.graphicTheta_logConcavity_classification` |
+| Main Whitney number classification, Theorem 1 | `ThetaNNNOne.DualModel.graphicTheta_logConcavity_classification` |
 | Unique failure for `n >= 26` at rank `3*n - 4` | `ThetaNNNOne.DualModel.graphicTheta_unique_failure` |
 | Coefficient-level classification for `h_d` | `ThetaNNNOne.coefficient_logConcavity_classification` |
-| Unique coefficient-level defect-two failure | `ThetaNNNOne.hCoeff_unique_failure` |
-| Defect-one inequality | `ThetaNNNOne.logConcave_hCoeff_one` |
-| Defect-two threshold | `ThetaNNNOne.defect_two_nonneg_iff` |
-| Higher-defect coefficient log-concavity, `d >= 3` | `ThetaNNNOne.logConcave_hCoeff_of_three_le` |
-| Pure-gap nonnegativity for the two summands | `ThetaNNNOne.pure_gap_A`, `ThetaNNNOne.pure_gap_B` |
-| Synchronized core `U ~ V` | `ThetaNNNOne.synchronized_core_all` |
-| Endpoint-atom stability `R ~p T` | `ThetaNNNOne.partiallySynchronized_R_T` |
-| Mixed-term inequality `cross_d >= 0` | `ThetaNNNOne.cross_nonneg` |
-| Flat-cyclic duality | `ThetaNNNOne.FlatCyclic.whitneySecond_eq_defectCount` |
-| Dual cyclic-set model and defect count | `ThetaNNNOne.defectMatchesCoeff_holds` |
-| Whitney-number transfer from defect coefficients | `ThetaNNNOne.whitney_logConcavity_classification` |
+| Unique coefficient-level failure at nullity `d = 2` | `ThetaNNNOne.hCoeff_unique_failure` |
+| Case `d = 1` inequality | `ThetaNNNOne.logConcave_hCoeff_one` |
+| Case `d = 2` threshold | `ThetaNNNOne.defect_two_nonneg_iff` |
+| Coefficient log-concavity for `d >= 3` | `ThetaNNNOne.logConcave_hCoeff_of_three_le` |
+| Individual log-concavity differences for the two summands | `ThetaNNNOne.pure_gap_A`, `ThetaNNNOne.pure_gap_B` |
+| Synchronized core pair `U ~ V` | `ThetaNNNOne.synchronized_core_all` |
+| Stability after restoring boundary terms, `R ~p T` | `ThetaNNNOne.partiallySynchronized_R_T` |
+| Mixed-term inequality `Delta_d^mix >= 0` | `ThetaNNNOne.cross_nonneg` |
+| Flat--cyclic duality | `ThetaNNNOne.FlatCyclic.whitneySecond_eq_defectCount` |
+| Model in terms of cyclic sets in the dual matroid | `ThetaNNNOne.defectMatchesCoeff_holds` |
+| Correspondence with Whitney numbers | `ThetaNNNOne.whitney_logConcavity_classification` |
 | Identification for the concrete `Theta(n,n,n,1)` model | `ThetaNNNOne.whitney_graphicTheta_eq_whitneyNDual`, `ThetaNNNOne.whitneyIdentifies_graphicTheta` |
 | Cographic bridge for the explicit theta incidence model | `ThetaNNNOne.connectedAfterDelete_iff_N_indep` |
 
@@ -85,7 +91,7 @@ Mathlib does not currently provide a convenient graphic-matroid constructor for
 this exact graph model.  Accordingly, the Lean object named `graphicTheta` is
 defined as `(N n).dual`, and the connection to the explicit theta graph is
 verified by the cographic deletion-connectivity theorem above.  This is the
-formal bridge used for the Whitney-number statement.
+formal bridge used for the Whitney number statement.
 
 ## Build
 
@@ -114,3 +120,8 @@ finite concrete computations over natural numbers.
 
 The generated `.lake/` directory is a local build artifact and should not be
 committed.
+
+## Citation and License
+
+Citation metadata is provided in `CITATION.cff`.  The Lean code is released
+under the MIT License; see `LICENSE`.

@@ -1,0 +1,26 @@
+cff-version: 1.2.0
+message: "If you use this Lean formalization, please cite it as below."
+title: "Lean 4 formalization for an exact log-concavity classification of the Whitney numbers of Theta(n,n,n,1)"
+type: software
+authors:
+  - family-names: Zheng
+    given-names: Jianqiu
+repository-code: "https://github.com/AlanAkillove/theta-nnn-one-lean"
+license: MIT
+version: 1.0.0
+date-released: 2026-07-22
+keywords:
+  - Lean 4
+  - mathlib
+  - matroid
+  - Whitney numbers
+  - log-concavity
+  - generalized theta graph
+preferred-citation:
+  type: article
+  title: "An Exact Log-Concavity Classification for the Whitney Numbers of the Second Kind of the Generalized Theta Graph Family Theta(n,n,n,1)"
+  authors:
+    - family-names: Zheng
+      given-names: Jianqiu
+  year: 2026
+  url: "https://github.com/AlanAkillove/theta-nnn-one-lean"
